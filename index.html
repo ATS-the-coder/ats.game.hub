@@ -433,18 +433,25 @@ footer p { margin: 6px 0; }
   const qsa = s => [...document.querySelectorAll(s)];
 
   /* =========================
-     PAGE NAVIGATION
+     PAGE NAVIGATION (fixed)
   ========================= */
-  qsa('[data-page]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      qsa('.page').forEach(p => p.classList.remove('active'));
-      const target = qs('#' + btn.dataset.page);
-      if (target) target.classList.add('active');
-      if (btn.dataset.page === 'notes') {
-        qs('#notesBox').value = localStorage.getItem('atsNotes') || '';
-        qs('#notesStatus').textContent = '';
-      }
-    });
+  qs('[data-page="home"]').addEventListener('click', () => {
+    qsa('.page').forEach(p => p.classList.remove('active'));
+    qs('#home').classList.add('active');
+  });
+  qs('[data-page="games"]').addEventListener('click', () => {
+    qsa('.page').forEach(p => p.classList.remove('active'));
+    qs('#games').classList.add('active');
+  });
+  qs('[data-page="movies"]').addEventListener('click', () => {
+    qsa('.page').forEach(p => p.classList.remove('active'));
+    qs('#movies').classList.add('active');
+  });
+  qs('[data-page="notes"]').addEventListener('click', () => {
+    qsa('.page').forEach(p => p.classList.remove('active'));
+    qs('#notes').classList.add('active');
+    qs('#notesBox').value = localStorage.getItem('atsNotes') || '';
+    qs('#notesStatus').textContent = '';
   });
 
   /* =========================
