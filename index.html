@@ -8,7 +8,6 @@
 :root {
   --bg: #0b0b12;
   --panel: #171725;
-  --panel-hover: #1f1f33;
   --accent: #4b4bff;
   --accent-hover: #6868ff;
   --text: #ffffff;
@@ -19,22 +18,13 @@
   --radius-sm: 10px;
   --transition: 0.2s ease;
   --max-width: 1000px;
-  --gap: 20px;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-}
+html { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; }
 
-body {
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-}
+body { background: var(--bg); color: var(--text); min-height: 100vh; }
 
 header {
   background: var(--panel);
@@ -79,7 +69,7 @@ section + section { margin-top: 32px; }
 .games {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: var(--gap);
+  gap: 20px;
 }
 
 .card {
@@ -112,7 +102,6 @@ section + section { margin-top: 32px; }
   margin: 0 auto 16px auto;
   background: #000;
   border-radius: var(--radius-sm);
-  cursor: none;
 }
 
 .memory-grid {
@@ -186,7 +175,6 @@ footer p { margin: 6px 0; }
 @media (max-width: 600px) {
   .memory-grid { grid-template-columns: repeat(3, 60px); }
   .memory-card { width: 60px; height: 60px; font-size: 24px; }
-  header { gap: 8px; }
 }
 </style>
 </head>
@@ -194,214 +182,217 @@ footer p { margin: 6px 0; }
 
 <header>
   <h1>🎮 ATS's Entertainment and Games Hub</h1>
+  <button type="button" data-page="home">🏠 Home</button>
   <button type="button" data-page="games">🎮 Games</button>
   <button type="button" data-page="movies">🍿 Videos</button>
   <button type="button" data-page="notes">📝 Notes</button>
   <button type="button" id="shadowbutton" data-action="open-shadow" style="display:none;">shadow777</button>
 </header>
 
-<div class="page active" id="home">
-  <h2>Welcome 👋</h2>
-  <p>Games, movies, and more!</p>
-</div>
+<div id="mainpage">
+  <div class="page active" id="home">
+    <h2>Welcome 👋</h2>
+    <p>Games, movies, and more!</p>
+  </div>
 
-<div class="page active" id="games">
-  <h2>🎮 Games</h2>
-  <div class="games">
-    <div class="card">
-      <div class="emoji">🎨</div>
-      <h2>Wallpapers</h2>
-      <p>Choose your website background</p>
-      <button type="button" data-action="wallpaper">🎨 CHOOSE</button>
+  <div class="page" id="games">
+    <h2>🎮 Games</h2>
+    <div class="games">
+      <div class="card">
+        <div class="emoji">🎨</div>
+        <h2>Wallpapers</h2>
+        <p>Choose your website background</p>
+        <button type="button" data-action="wallpaper">🎨 CHOOSE</button>
+      </div>
+      <div class="card">
+        <div class="emoji">🖱️</div>
+        <h2>Clicker</h2>
+        <p id="clickScore">Clicks: 0</p>
+        <button type="button" data-action="clicker">CLICK!</button>
+      </div>
+      <div class="card">
+        <div class="emoji">🔢</div>
+        <h2>Guess Number</h2>
+        <button type="button" data-action="guess">PLAY</button>
+      </div>
+      <div class="card">
+        <div class="emoji">⚡</div>
+        <h2>Reaction Test</h2>
+        <button type="button" data-action="reaction">PLAY</button>
+      </div>
+      <div class="card">
+        <div class="emoji">✈️</div>
+        <h2>Flight Simulator</h2>
+        <p>Fly planes in GeoFS</p>
+        <a href="https://www.geo-fs.com/geofs.php?v=3.9" target="_blank" rel="noopener noreferrer"><button type="button">PLAY</button></a>
+      </div>
+      <div class="card">
+        <div class="emoji">🎮</div>
+        <h2>Roblox and more</h2>
+        <p>Play Roblox</p>
+        <a href="https://finaltest.bjk.life/" target="_blank" rel="noopener noreferrer"><button type="button">PLAY</button></a>
+      </div>
+      <div class="card">
+        <div class="emoji">⛏️</div>
+        <h2>Minecraft</h2>
+        <p>Play Minecraft</p>
+        <a href="https://minecrafteaglercraft.gitlab.io/go/minecraft-1.5.2/" target="_blank" rel="noopener noreferrer"><button type="button">PLAY</button></a>
+      </div>
+      <div class="card">
+        <div class="emoji">🤯</div>
+        <h2>make games and play them</h2>
+        <p>go to my games then editor</p>
+        <a href="https://duck.geometrycontest.com/class/galatrix" target="_blank" rel="noopener noreferrer"><button type="button">PLAY</button></a>
+      </div>
+      <div class="card" id="secretGameCard" style="display:none">
+        <div class="emoji">🤝</div>
+        <h2>My friends stuff</h2>
+        <p>open website</p>
+        <a href="https://amber-echo-8217.de.deplexo.com" target="_blank" rel="noopener noreferrer"><button type="button">Open my friends website</button></a>
+      </div>
+      <div class="card" id="secretGameCard2" style="display:none">
+        <div class="emoji">???</div>
+        <h2>???</h2>
+        <p>watch it trust</p>
+        <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer"><button type="button">???</button></a>
+      </div>
+      <div class="card">
+        <div class="emoji">💀</div>
+        <h2>thats not my neighbor</h2>
+        <p>Play thats not my neighbor</p>
+        <a href="https://funny-school.github.io/game/thatsnotmyneighbor/" target="_blank" rel="noopener noreferrer"><button type="button">PLAY</button></a>
+      </div>
+      <div class="card">
+        <div class="emoji">🧮</div>
+        <h2>Calculator</h2>
+        <p>Do some quick math</p>
+        <button type="button" data-action="calculator">🧮 OPEN</button>
+      </div>
+      <div class="card">
+        <div class="emoji">🐍</div>
+        <h2>Snake</h2>
+        <p>Eat the food and grow!</p>
+        <button type="button" data-action="start-snake">PLAY</button>
+      </div>
+      <div class="card">
+        <div class="emoji">🧱</div>
+        <h2>Tetris</h2>
+        <p>Stack the blocks!</p>
+        <button type="button" data-action="start-tetris">PLAY</button>
+      </div>
+      <div class="card">
+        <div class="emoji">🏓</div>
+        <h2>Pong</h2>
+        <p>Beat the computer!</p>
+        <button type="button" data-action="start-pong">PLAY</button>
+      </div>
+      <div class="card">
+        <div class="emoji">🃏</div>
+        <h2>Memory Match</h2>
+        <p>Find the matching pairs!</p>
+        <button type="button" data-action="start-memory">PLAY</button>
+      </div>
+      <div class="card">
+        <div class="emoji">🪨</div>
+        <h2>Rock Paper Scissors</h2>
+        <p>Beat the computer!</p>
+        <button type="button" data-action="start-rps">PLAY</button>
+      </div>
     </div>
-    <div class="card">
-      <div class="emoji">🖱️</div>
-      <h2>Clicker</h2>
-      <p id="clickScore">Clicks: 0</p>
-      <button type="button" data-action="clicker">CLICK!</button>
+
+    <div id="game" class="arcade-panel">
+      <h2>⚡ Reaction Test</h2>
+      <p id="reactionText">Press PLAY</p>
+      <div id="reactionBox" role="button" tabindex="0">START</div>
+      <p id="reactionResult"></p>
     </div>
-    <div class="card">
-      <div class="emoji">🔢</div>
-      <h2>Guess Number</h2>
-      <button type="button" data-action="guess">PLAY</button>
+
+    <div id="snakeGame" class="arcade-panel">
+      <h2>🐍 Snake</h2>
+      <p id="snakeScore">Score: 0</p>
+      <canvas id="snakeCanvas" class="canvas-game" width="400" height="400"></canvas>
+      <br>
+      <button type="button" data-action="start-snake">🔄 RESTART</button>
+      <p>⬆️ ⬇️ ⬅️ ➡️ Use the arrow keys</p>
     </div>
-    <div class="card">
-      <div class="emoji">⚡</div>
-      <h2>Reaction Test</h2>
-      <button type="button" data-action="reaction">PLAY</button>
+
+    <div id="tetrisGame" class="arcade-panel">
+      <h2>🧱 Tetris</h2>
+      <p id="tetrisScore">Score: 0</p>
+      <canvas id="tetrisCanvas" class="canvas-game" width="240" height="400"></canvas>
+      <br>
+      <button type="button" data-action="start-tetris">🔄 RESTART</button>
+      <p>⬅️ ➡️ Move | ⬇️ Drop | ⬆️ Rotate</p>
     </div>
-    <div class="card">
-      <div class="emoji">✈️</div>
-      <h2>Flight Simulator</h2>
-      <p>Fly planes in GeoFS</p>
-      <a href="https://www.geo-fs.com/geofs.php?v=3.9" target="_blank" rel="noopener noreferrer"><button type="button">PLAY</button></a>
+
+    <div id="pongGame" class="arcade-panel">
+      <h2>🏓 Pong</h2>
+      <p id="pongScore">You: 0 | Computer: 0</p>
+      <canvas id="pongCanvas" class="canvas-game" width="500" height="300"></canvas>
+      <br>
+      <button type="button" data-action="start-pong">🔄 RESTART</button>
+      <p>Move your mouse or finger up and down.</p>
     </div>
-    <div class="card">
-      <div class="emoji">🎮</div>
-      <h2>Roblox and more</h2>
-      <p>Play Roblox</p>
-      <a href="https://finaltest.bjk.life/" target="_blank" rel="noopener noreferrer"><button type="button">PLAY</button></a>
+
+    <div id="memoryGame" class="arcade-panel">
+      <h2>🃏 Memory Match</h2>
+      <p>Find all the matching pairs!</p>
+      <div id="memoryGrid" class="memory-grid"></div>
+      <button type="button" data-action="start-memory">🔄 NEW GAME</button>
     </div>
-    <div class="card">
-      <div class="emoji">⛏️</div>
-      <h2>Minecraft</h2>
-      <p>Play Minecraft</p>
-      <a href="https://minecrafteaglercraft.gitlab.io/go/minecraft-1.5.2/" target="_blank" rel="noopener noreferrer"><button type="button">PLAY</button></a>
-    </div>
-    <div class="card">
-      <div class="emoji">🤯</div>
-      <h2>make games and play them</h2>
-      <p>go to my games then editor</p>
-      <a href="https://duck.geometrycontest.com/class/galatrix" target="_blank" rel="noopener noreferrer"><button type="button">PLAY</button></a>
-    </div>
-    <div class="card" id="secretGameCard" style="display:none">
-      <div class="emoji">🤝</div>
-      <h2>My friends stuff</h2>
-      <p>open website</p>
-      <a href="https://amber-echo-8217.de.deplexo.com" target="_blank" rel="noopener noreferrer"><button type="button">Open my friends website</button></a>
-    </div>
-    <div class="card" id="secretGameCard2" style="display:none">
-      <div class="emoji">???</div>
-      <h2>???</h2>
-      <p>watch it trust</p>
-      <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer"><button type="button">???</button></a>
-    </div>
-    <div class="card">
-      <div class="emoji">💀</div>
-      <h2>thats not my neighbor</h2>
-      <p>Play thats not my neighbor</p>
-      <a href="https://funny-school.github.io/game/thatsnotmyneighbor/" target="_blank" rel="noopener noreferrer"><button type="button">PLAY</button></a>
-    </div>
-    <div class="card">
-      <div class="emoji">🧮</div>
-      <h2>Calculator</h2>
-      <p>Do some quick math</p>
-      <button type="button" data-action="calculator">🧮 OPEN</button>
-    </div>
-    <div class="card">
-      <div class="emoji">🐍</div>
-      <h2>Snake</h2>
-      <p>Eat the food and grow!</p>
-      <button type="button" data-action="start-snake">PLAY</button>
-    </div>
-    <div class="card">
-      <div class="emoji">🧱</div>
-      <h2>Tetris</h2>
-      <p>Stack the blocks!</p>
-      <button type="button" data-action="start-tetris">PLAY</button>
-    </div>
-    <div class="card">
-      <div class="emoji">🏓</div>
-      <h2>Pong</h2>
-      <p>Beat the computer!</p>
-      <button type="button" data-action="start-pong">PLAY</button>
-    </div>
-    <div class="card">
-      <div class="emoji">🃏</div>
-      <h2>Memory Match</h2>
-      <p>Find the matching pairs!</p>
-      <button type="button" data-action="start-memory">PLAY</button>
-    </div>
-    <div class="card">
-      <div class="emoji">🪨</div>
-      <h2>Rock Paper Scissors</h2>
-      <p>Beat the computer!</p>
-      <button type="button" data-action="start-rps">PLAY</button>
+
+    <div id="rpsGame" class="arcade-panel">
+      <h2>🪨📄✂️ Rock Paper Scissors</h2>
+      <p id="rpsResult">Choose your move!</p>
+      <button type="button" data-action="rps-rock">🪨</button>
+      <button type="button" data-action="rps-paper">📄</button>
+      <button type="button" data-action="rps-scissors">✂️</button>
+      <p id="rpsScore">You: 0 | Computer: 0</p>
     </div>
   </div>
 
-  <div id="game" class="arcade-panel">
-    <h2>⚡ Reaction Test</h2>
-    <p id="reactionText">Press PLAY</p>
-    <div id="reactionBox" role="button" tabindex="0">START</div>
-    <p id="reactionResult"></p>
-  </div>
-
-  <div id="snakeGame" class="arcade-panel">
-    <h2>🐍 Snake</h2>
-    <p id="snakeScore">Score: 0</p>
-    <canvas id="snakeCanvas" class="canvas-game" width="400" height="400"></canvas>
-    <br>
-    <button type="button" data-action="start-snake">🔄 RESTART</button>
-    <p>⬆️ ⬇️ ⬅️ ➡️ Use the arrow keys</p>
-  </div>
-
-  <div id="tetrisGame" class="arcade-panel">
-    <h2>🧱 Tetris</h2>
-    <p id="tetrisScore">Score: 0</p>
-    <canvas id="tetrisCanvas" class="canvas-game" width="240" height="400"></canvas>
-    <br>
-    <button type="button" data-action="start-tetris">🔄 RESTART</button>
-    <p>⬅️ ➡️ Move | ⬇️ Drop | ⬆️ Rotate</p>
-  </div>
-
-  <div id="pongGame" class="arcade-panel">
-    <h2>🏓 Pong</h2>
-    <p id="pongScore">You: 0 | Computer: 0</p>
-    <canvas id="pongCanvas" class="canvas-game" width="500" height="300"></canvas>
-    <br>
-    <button type="button" data-action="start-pong">🔄 RESTART</button>
-    <p>Move your mouse or finger up and down.</p>
-  </div>
-
-  <div id="memoryGame" class="arcade-panel">
-    <h2>🃏 Memory Match</h2>
-    <p>Find all the matching pairs!</p>
-    <div id="memoryGrid" class="memory-grid"></div>
-    <button type="button" data-action="start-memory">🔄 NEW GAME</button>
-  </div>
-
-  <div id="rpsGame" class="arcade-panel">
-    <h2>🪨📄✂️ Rock Paper Scissors</h2>
-    <p id="rpsResult">Choose your move!</p>
-    <button type="button" data-action="rps-rock">🪨</button>
-    <button type="button" data-action="rps-paper">📄</button>
-    <button type="button" data-action="rps-scissors">✂️</button>
-    <p id="rpsScore">You: 0 | Computer: 0</p>
-  </div>
-</div>
-
-<div class="page" id="movies">
-  <h2>🍿 Creator Videos</h2>
-  <div class="games">
-    <div class="card">
-      <div class="emoji">🐸</div>
-      <h2>Unspeakable</h2>
-      <p>Watch Unspeakable videos</p>
-      <button type="button" data-playlist="PL7cUhuXpa0_0bFcWDpYmp0X4d3kicfH1k" data-creator="Unspeakable">▶️ Watch</button>
+  <div class="page" id="movies">
+    <h2>🍿 Creator Videos</h2>
+    <div class="games">
+      <div class="card">
+        <div class="emoji">🐸</div>
+        <h2>Unspeakable</h2>
+        <p>Watch Unspeakable videos</p>
+        <button type="button" data-playlist="PL7cUhuXpa0_0bFcWDpYmp0X4d3kicfH1k" data-creator="Unspeakable">▶️ Watch</button>
+      </div>
+      <div class="card">
+        <div class="emoji">🗣️</div>
+        <h2>Joe Bart</h2>
+        <p>Watch Joe Bart videos</p>
+        <button type="button" data-playlist="PLRURgcJQ51aU" data-creator="Joe Bart">▶️ Watch</button>
+      </div>
+      <div class="card">
+        <div class="emoji">🤣</div>
+        <h2>ImBrandonFarris</h2>
+        <p>Watch ImBrandonFarris videos</p>
+        <button type="button" data-playlist="PLHk21dlwhpXo" data-creator="ImBrandonFarris">▶️ Watch</button>
+      </div>
     </div>
-    <div class="card">
-      <div class="emoji">🗣️</div>
-      <h2>Joe Bart</h2>
-      <p>Watch Joe Bart videos</p>
-      <button type="button" data-playlist="PLRURgcJQ51aU" data-creator="Joe Bart">▶️ Watch</button>
-    </div>
-    <div class="card">
-      <div class="emoji">🤣</div>
-      <h2>ImBrandonFarris</h2>
-      <p>Watch ImBrandonFarris videos</p>
-      <button type="button" data-playlist="PLHk21dlwhpXo" data-creator="ImBrandonFarris">▶️ Watch</button>
+    <div class="movie-player" id="playlistViewer" style="display:none;">
+      <h2 id="playlistTitle">📺 Videos</h2>
+      <iframe id="playlistFrame" src="" title="Creator Playlist" allowfullscreen></iframe>
     </div>
   </div>
-  <div class="movie-player" id="playlistViewer" style="display:none;">
-    <h2 id="playlistTitle">📺 Videos</h2>
-    <iframe id="playlistFrame" src="" title="Creator Playlist" allowfullscreen></iframe>
+
+  <div class="page" id="notes">
+    <h2>📝 Notes</h2>
+    <textarea id="notesBox" placeholder="Write something here..." rows="12"></textarea>
+    <br><br>
+    <button type="button" data-action="save-notes">💾 SAVE</button>
+    <button type="button" data-action="clear-notes">🗑️ CLEAR</button>
+    <p id="notesStatus"></p>
   </div>
-</div>
 
-<div class="page" id="notes">
-  <h2>📝 Notes</h2>
-  <textarea id="notesBox" placeholder="Write something here..." rows="12"></textarea>
-  <br><br>
-  <button type="button" data-action="save-notes">💾 SAVE</button>
-  <button type="button" data-action="clear-notes">🗑️ CLEAR</button>
-  <p id="notesStatus"></p>
-</div>
-
-<div class="page" id="shadowpage" style="display:none;">
-  <h2>shadow777</h2>
-  <p>welcome to the secret game zone...</p>
-  <h3>you've discovered something hidden</h3>
+  <div class="page" id="shadowpage" style="display:none;">
+    <h2>shadow777</h2>
+    <p>welcome to the secret game zone...</p>
+    <h3>you've discovered something hidden</h3>
+  </div>
 </div>
 
 <div id="secretPage" class="page" style="display:none">
@@ -441,32 +432,22 @@ footer p { margin: 6px 0; }
   const qs = (s, r = document) => r.querySelector(s);
   const qsa = (s, r = document) => [...r.querySelectorAll(s)];
 
-  /* =========================
-     NAVIGATION
-  ========================= */
   function initNavigation() {
     document.body.addEventListener('click', (e) => {
       const trigger = e.target.closest('[data-page]');
       if (!trigger) return;
       e.preventDefault();
-      const page = trigger.dataset.page;
       qsa('.page').forEach(el => el.classList.remove('active'));
-      const target = qs(`#${page}`);
+      const target = qs(`#${trigger.dataset.page}`);
       if (target) target.classList.add('active');
-      if (page === 'notes') Notes.load();
+      if (trigger.dataset.page === 'notes') Notes.load();
     });
   }
 
-  /* =========================
-     NOTES
-  ========================= */
   const Notes = {
     box: qs('#notesBox'),
     status: qs('#notesStatus'),
-    load() {
-      this.box.value = localStorage.getItem('atsNotes') || '';
-      this.status.textContent = '';
-    },
+    load() { this.box.value = localStorage.getItem('atsNotes') || ''; this.status.textContent = ''; },
     save() {
       localStorage.setItem('atsNotes', this.box.value);
       this.status.textContent = '✅ Notes saved!';
@@ -480,43 +461,25 @@ footer p { margin: 6px 0; }
     }
   };
 
-  /* =========================
-     CLICKER
-  ========================= */
   const Clicker = {
     count: 0,
     el: qs('#clickScore'),
-    inc() {
-      this.count += 1;
-      this.el.textContent = `Clicks: ${this.count}`;
-    }
+    inc() { this.count += 1; this.el.textContent = `Clicks: ${this.count}`; }
   };
 
-  /* =========================
-     GUESS NUMBER
-  ========================= */
   function guessGame() {
     const target = Math.floor(Math.random() * 10) + 1;
     const guess = prompt('Guess a number from 1 to 10!');
     if (guess === null) return;
-    if (Number(guess) === target) {
-      alert('🎉 YOU GOT IT!');
-    } else {
-      alert(`❌ Nope! The number was ${target}`);
-    }
+    if (Number(guess) === target) alert('🎉 YOU GOT IT!');
+    else alert(`❌ Nope! The number was ${target}`);
   }
 
-  /* =========================
-     CALCULATOR
-  ========================= */
   function calculatorGame() {
     const first = Number(prompt('Enter the first number:'));
     const operator = prompt('Enter +, -, *, or /:');
     const second = Number(prompt('Enter the second number:'));
-    if (Number.isNaN(first) || Number.isNaN(second)) {
-      alert('❌ Please enter numbers!');
-      return;
-    }
+    if (Number.isNaN(first) || Number.isNaN(second)) { alert('❌ Please enter numbers!'); return; }
     let result;
     switch (operator) {
       case '+': result = first + second; break;
@@ -524,18 +487,12 @@ footer p { margin: 6px 0; }
       case '*': result = first * second; break;
       case '/':
         if (second === 0) { alert('❌ Can\'t divide by zero!'); return; }
-        result = first / second;
-        break;
-      default:
-        alert('❌ Invalid operator!');
-        return;
+        result = first / second; break;
+      default: alert('❌ Invalid operator!'); return;
     }
     alert(`🧮 Answer: ${result}`);
   }
 
-  /* =========================
-     REACTION TEST
-  ========================= */
   const Reaction = {
     ready: false,
     start: 0,
@@ -570,12 +527,8 @@ footer p { margin: 6px 0; }
       this.result.textContent = 'Press PLAY to try again.';
     }
   };
-
   qs('#reactionBox').addEventListener('click', () => Reaction.click());
 
-  /* =========================
-     ROCK PAPER SCISSORS
-  ========================= */
   const RPS = {
     you: 0,
     computer: 0,
@@ -584,155 +537,94 @@ footer p { margin: 6px 0; }
     scoreEl: qs('#rpsScore'),
     play(choice) {
       const computer = this.choices[Math.floor(Math.random() * 3)];
-      let result = '';
-      if (choice === computer) {
-        result = '🤝 DRAW!';
-      } else if (
-        (choice === 'rock' && computer === 'scissors') ||
-        (choice === 'paper' && computer === 'rock') ||
-        (choice === 'scissors' && computer === 'paper')
-      ) {
-        this.you += 1;
-        result = '🎉 YOU WIN!';
-      } else {
-        this.computer += 1;
-        result = '💀 COMPUTER WINS!';
-      }
+      let result;
+      if (choice === computer) result = '🤝 DRAW!';
+      else if ((choice === 'rock' && computer === 'scissors') || (choice === 'paper' && computer === 'rock') || (choice === 'scissors' && computer === 'paper')) { this.you += 1; result = '🎉 YOU WIN!'; }
+      else { this.computer += 1; result = '💀 COMPUTER WINS!'; }
       this.resultEl.textContent = `${result} Computer chose ${computer}`;
       this.scoreEl.textContent = `You: ${this.you} | Computer: ${this.computer}`;
     }
   };
 
-  /* =========================
-     MEMORY
-  ========================= */
   const Memory = {
     first: null,
     locked: false,
     grid: qs('#memoryGrid'),
     symbols: ['🍕','🍕','🚀','🚀','🐸','🐸','🔥','🔥','🎮','🎮','👽','👽','⚡','⚡','🍔','🍔'],
     start() {
-      this.first = null;
-      this.locked = false;
-      this.grid.innerHTML = '';
-      const shuffled = [...this.symbols].sort(() => Math.random() - 0.5);
-      shuffled.forEach((symbol) => {
+      this.first = null; this.locked = false; this.grid.innerHTML = '';
+      [...this.symbols].sort(() => Math.random() - 0.5).forEach(symbol => {
         const card = document.createElement('button');
         card.type = 'button';
         card.className = 'memory-card';
         card.textContent = '❓';
         card.dataset.symbol = symbol;
-        card.addEventListener('click', () => this.handleCard(card));
+        card.addEventListener('click', () => this.handle(card));
         this.grid.appendChild(card);
       });
     },
-    handleCard(card) {
+    handle(card) {
       if (this.locked || card.classList.contains('matched')) return;
       card.textContent = card.dataset.symbol;
-      if (!this.first) {
-        this.first = card;
-        return;
-      }
+      if (!this.first) { this.first = card; return; }
       if (this.first.dataset.symbol === card.dataset.symbol) {
-        this.first.classList.add('matched');
-        card.classList.add('matched');
-        this.first = null;
+        this.first.classList.add('matched'); card.classList.add('matched'); this.first = null;
       } else {
         this.locked = true;
         const first = this.first;
-        setTimeout(() => {
-          first.textContent = '❓';
-          card.textContent = '❓';
-          this.first = null;
-          this.locked = false;
-        }, 700);
+        setTimeout(() => { first.textContent = '❓'; card.textContent = '❓'; this.first = null; this.locked = false; }, 700);
       }
     }
   };
 
-  /* =========================
-     SNAKE
-  ========================= */
   const Snake = {
     cvs: qs('#snakeCanvas'),
     ctx: null,
     scoreEl: qs('#snakeScore'),
     timer: null,
     snake: [],
-    food: { x: 0, y: 0 },
+    food: {x:0,y:0},
     dir: 'right',
     nextDir: 'right',
     score: 0,
     size: 20,
-    init() {
-      this.ctx = this.cvs.getContext('2d');
-      this.cvs.width = 400;
-      this.cvs.height = 400;
-    },
+    init() { this.ctx = this.cvs.getContext('2d'); this.cvs.width = 400; this.cvs.height = 400; },
     start() {
       this.stop();
-      this.snake = [{ x: 200, y: 200 }, { x: 180, y: 200 }, { x: 160, y: 200 }];
-      this.dir = 'right';
-      this.nextDir = 'right';
-      this.score = 0;
+      this.snake = [{x:200,y:200},{x:180,y:200},{x:160,y:200}];
+      this.dir = 'right'; this.nextDir = 'right'; this.score = 0;
       this.scoreEl.textContent = 'Score: 0';
-      this.spawnFood();
-      this.draw();
+      this.spawnFood(); this.draw();
       this.timer = setInterval(() => this.tick(), 120);
     },
-    stop() {
-      clearInterval(this.timer);
-      this.timer = null;
-    },
+    stop() { clearInterval(this.timer); this.timer = null; },
     spawnFood() {
-      do {
-        this.food = {
-          x: Math.floor(Math.random() * 20) * 20,
-          y: Math.floor(Math.random() * 20) * 20,
-        };
-      } while (this.snake.some(p => p.x === this.food.x && p.y === this.food.y));
+      do { this.food = {x: Math.floor(Math.random()*20)*20, y: Math.floor(Math.random()*20)*20}; }
+      while (this.snake.some(p => p.x === this.food.x && p.y === this.food.y));
     },
     tick() {
       this.dir = this.nextDir;
-      const head = { x: this.snake[0].x, y: this.snake[0].y };
+      const head = {x: this.snake[0].x, y: this.snake[0].y};
       if (this.dir === 'up') head.y -= this.size;
       if (this.dir === 'down') head.y += this.size;
       if (this.dir === 'left') head.x -= this.size;
       if (this.dir === 'right') head.x += this.size;
-      if (head.x < 0 || head.x >= 400 || head.y < 0 || head.y >= 400) {
-        this.gameOver();
-        return;
-      }
+      if (head.x < 0 || head.x >= 400 || head.y < 0 || head.y >= 400) { this.gameOver(); return; }
       const eating = head.x === this.food.x && head.y === this.food.y;
-      const body = eating ? this.snake : this.snake.slice(0, -1);
-      if (body.some(p => p.x === head.x && p.y === head.y)) {
-        this.gameOver();
-        return;
-      }
+      const body = eating ? this.snake : this.snake.slice(0,-1);
+      if (body.some(p => p.x === head.x && p.y === head.y)) { this.gameOver(); return; }
       this.snake.unshift(head);
-      if (eating) {
-        this.score += 10;
-        this.scoreEl.textContent = `Score: ${this.score}`;
-        this.spawnFood();
-      } else {
-        this.snake.pop();
-      }
+      if (eating) { this.score += 10; this.scoreEl.textContent = `Score: ${this.score}`; this.spawnFood(); }
+      else this.snake.pop();
       this.draw();
     },
     draw() {
       const ctx = this.ctx;
-      ctx.clearRect(0, 0, 400, 400);
-      ctx.fillStyle = '#ff3333';
-      ctx.fillRect(this.food.x, this.food.y, 18, 18);
-      this.snake.forEach((part, i) => {
-        ctx.fillStyle = i === 0 ? '#66ff66' : '#22aa44';
-        ctx.fillRect(part.x, part.y, 18, 18);
-      });
+      ctx.clearRect(0,0,400,400);
+      ctx.fillStyle = '#ff3333'; ctx.fillRect(this.food.x, this.food.y, 18, 18);
+      this.snake.forEach((p,i) => { ctx.fillStyle = i === 0 ? '#66ff66' : '#22aa44'; ctx.fillRect(p.x, p.y, 18, 18); });
     },
-    gameOver() {
-      this.stop();
-      alert(`🐍 GAME OVER!\n\nScore: ${this.score}`);
-    },
+    gameOver() { this.stop(); alert(`🐍 GAME OVER!\n\nScore: ${this.score}`); },
     setDir(key) {
       if (key === 'ArrowUp' && this.dir !== 'down') this.nextDir = 'up';
       if (key === 'ArrowDown' && this.dir !== 'up') this.nextDir = 'down';
@@ -742,9 +634,6 @@ footer p { margin: 6px 0; }
   };
   Snake.init();
 
-  /* =========================
-     TETRIS
-  ========================= */
   const Tetris = {
     cvs: qs('#tetrisCanvas'),
     ctx: null,
@@ -755,386 +644,200 @@ footer p { margin: 6px 0; }
     x: 0,
     y: 0,
     score: 0,
-    shapes: [
-      [[1,1,1,1]],
-      [[1,1],[1,1]],
-      [[0,1,0],[1,1,1]],
-      [[1,0,0],[1,1,1]],
-      [[0,0,1],[1,1,1]],
-      [[1,1,0],[0,1,1]],
-      [[0,1,1],[1,1,0]]
-    ],
-    cols: 12,
-    rows: 20,
-    size: 20,
-    init() {
-      this.ctx = this.cvs.getContext('2d');
-      this.cvs.width = 240;
-      this.cvs.height = 400;
-    },
+    shapes: [[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]],[[1,1,0],[0,1,1]],[[0,1,1],[1,1,0]]],
+    cols: 12, rows: 20, size: 20,
+    init() { this.ctx = this.cvs.getContext('2d'); this.cvs.width = 240; this.cvs.height = 400; },
     start() {
       this.stop();
-      this.board = Array.from({ length: this.rows }, () => Array(this.cols).fill(0));
-      this.score = 0;
-      this.scoreEl.textContent = 'Score: 0';
-      this.newPiece();
-      this.draw();
-      this.timer = setInterval(() => {
-        if (!this.move(0, 1)) this.lock();
-        this.draw();
-      }, 500);
+      this.board = Array.from({length: this.rows}, () => Array(this.cols).fill(0));
+      this.score = 0; this.scoreEl.textContent = 'Score: 0';
+      this.newPiece(); this.draw();
+      this.timer = setInterval(() => { if (!this.move(0,1)) this.lock(); this.draw(); }, 500);
     },
-    stop() {
-      clearInterval(this.timer);
-      this.timer = null;
-    },
+    stop() { clearInterval(this.timer); this.timer = null; },
     newPiece() {
-      const shape = this.shapes[Math.floor(Math.random() * this.shapes.length)];
-      this.piece = shape.map(row => row.slice());
-      this.x = 4;
-      this.y = 0;
-      if (this.collision()) {
-        this.stop();
-        alert(`🧱 GAME OVER!\n\nScore: ${this.score}`);
-      }
+      const shape = this.shapes[Math.floor(Math.random()*this.shapes.length)];
+      this.piece = shape.map(r => r.slice());
+      this.x = 4; this.y = 0;
+      if (this.collision()) { this.stop(); alert(`🧱 GAME OVER!\n\nScore: ${this.score}`); }
     },
     collision() {
-      for (let y = 0; y < this.piece.length; y++) {
-        for (let x = 0; x < this.piece[y].length; x++) {
-          if (!this.piece[y][x]) continue;
-          const bx = this.x + x;
-          const by = this.y + y;
-          if (bx < 0 || bx >= this.cols || by >= this.rows || (by >= 0 && this.board[by][bx])) {
-            return true;
-          }
-        }
+      for (let y=0; y<this.piece.length; y++) for (let x=0; x<this.piece[y].length; x++) {
+        if (!this.piece[y][x]) continue;
+        const bx = this.x + x, by = this.y + y;
+        if (bx < 0 || bx >= this.cols || by >= this.rows || (by >= 0 && this.board[by][bx])) return true;
       }
       return false;
     },
-    move(dx, dy) {
-      this.x += dx;
-      this.y += dy;
-      if (this.collision()) {
-        this.x -= dx;
-        this.y -= dy;
-        return false;
-      }
+    move(dx,dy) {
+      this.x += dx; this.y += dy;
+      if (this.collision()) { this.x -= dx; this.y -= dy; return false; }
       return true;
     },
     lock() {
-      for (let y = 0; y < this.piece.length; y++) {
-        for (let x = 0; x < this.piece[y].length; x++) {
-          if (this.piece[y][x]) {
-            this.board[this.y + y][this.x + x] = 1;
-          }
-        }
-      }
-      this.clearLines();
-      this.newPiece();
+      for (let y=0; y<this.piece.length; y++) for (let x=0; x<this.piece[y].length; x++)
+        if (this.piece[y][x]) this.board[this.y+y][this.x+x] = 1;
+      this.clearLines(); this.newPiece();
     },
     clearLines() {
-      for (let y = this.rows - 1; y >= 0; y--) {
+      for (let y = this.rows-1; y >= 0; y--) {
         if (this.board[y].every(Boolean)) {
-          this.board.splice(y, 1);
-          this.board.unshift(Array(this.cols).fill(0));
-          this.score += 100;
-          this.scoreEl.textContent = `Score: ${this.score}`;
+          this.board.splice(y,1); this.board.unshift(Array(this.cols).fill(0));
+          this.score += 100; this.scoreEl.textContent = `Score: ${this.score}`;
           y++;
         }
       }
     },
     rotate() {
       const rotated = [];
-      for (let x = 0; x < this.piece[0].length; x++) {
-        const row = [];
-        for (let y = this.piece.length - 1; y >= 0; y--) {
-          row.push(this.piece[y][x]);
-        }
-        rotated.push(row);
-      }
-      const old = this.piece;
-      this.piece = rotated;
-      if (this.collision()) this.piece = old;
+      for (let x=0; x<this.piece[0].length; x++) { const row = []; for (let y=this.piece.length-1; y>=0; y--) row.push(this.piece[y][x]); rotated.push(row); }
+      const old = this.piece; this.piece = rotated; if (this.collision()) this.piece = old;
     },
     draw() {
       const ctx = this.ctx;
-      ctx.clearRect(0, 0, 240, 400);
-      for (let y = 0; y < this.rows; y++) {
-        for (let x = 0; x < this.cols; x++) {
-          if (this.board[y][x]) {
-            ctx.fillStyle = '#4b4bff';
-            ctx.fillRect(x * this.size, y * this.size, 19, 19);
-          }
-        }
-      }
+      ctx.clearRect(0,0,240,400);
+      for (let y=0; y<this.rows; y++) for (let x=0; x<this.cols; x++) if (this.board[y][x]) { ctx.fillStyle='#4b4bff'; ctx.fillRect(x*20,y*20,19,19); }
       if (!this.piece) return;
       ctx.fillStyle = '#ffcc00';
-      for (let y = 0; y < this.piece.length; y++) {
-        for (let x = 0; x < this.piece[y].length; x++) {
-          if (this.piece[y][x]) {
-            ctx.fillRect((this.x + x) * this.size, (this.y + y) * this.size, 19, 19);
-          }
-        }
-      }
+      for (let y=0; y<this.piece.length; y++) for (let x=0; x<this.piece[y].length; x++) if (this.piece[y][x]) ctx.fillRect((this.x+x)*20,(this.y+y)*20,19,19);
     }
   };
   Tetris.init();
 
-  /* =========================
-     PONG
-  ========================= */
   const Pong = {
     cvs: qs('#pongCanvas'),
     ctx: null,
     scoreEl: qs('#pongScore'),
     timer: null,
-    playerY: 115,
-    computerY: 115,
-    ballX: 250,
-    ballY: 150,
-    ballDX: 4,
-    ballDY: 3,
-    playerScore: 0,
-    computerScore: 0,
-    width: 500,
-    height: 300,
+    playerY: 115, computerY: 115, ballX: 250, ballY: 150, ballDX: 4, ballDY: 3,
+    playerScore: 0, computerScore: 0,
+    width: 500, height: 300,
     init() {
-      this.ctx = this.cvs.getContext('2d');
-      this.cvs.width = this.width;
-      this.cvs.height = this.height;
-      this.cvs.addEventListener('pointermove', (e) => {
+      this.ctx = this.cvs.getContext('2d'); this.cvs.width = 500; this.cvs.height = 300;
+      this.cvs.addEventListener('pointermove', e => {
         const rect = this.cvs.getBoundingClientRect();
         let y = (e.clientY - rect.top) * (this.height / rect.height);
         this.playerY = Math.max(0, Math.min(this.height - 70, y - 35));
       });
     },
     start() {
-      this.stop();
-      this.playerY = 115;
-      this.computerY = 115;
-      this.playerScore = 0;
-      this.computerScore = 0;
-      this.resetBall();
-      this.updateScore();
-      this.draw();
+      this.stop(); this.playerY = 115; this.computerY = 115;
+      this.playerScore = 0; this.computerScore = 0;
+      this.resetBall(); this.updateScore(); this.draw();
       this.timer = setInterval(() => this.tick(), 16);
     },
-    stop() {
-      clearInterval(this.timer);
-      this.timer = null;
-    },
-    resetBall() {
-      this.ballX = 250;
-      this.ballY = 150;
-      this.ballDX = Math.random() > 0.5 ? 4 : -4;
-      this.ballDY = Math.random() > 0.5 ? 3 : -3;
-    },
-    updateScore() {
-      this.scoreEl.textContent = `You: ${this.playerScore} | Computer: ${this.computerScore}`;
-    },
+    stop() { clearInterval(this.timer); this.timer = null; },
+    resetBall() { this.ballX = 250; this.ballY = 150; this.ballDX = Math.random()>0.5 ? 4 : -4; this.ballDY = Math.random()>0.5 ? 3 : -3; },
+    updateScore() { this.scoreEl.textContent = `You: ${this.playerScore} | Computer: ${this.computerScore}`; },
     tick() {
-      this.ballX += this.ballDX;
-      this.ballY += this.ballDY;
+      this.ballX += this.ballDX; this.ballY += this.ballDY;
       if (this.ballY <= 7 || this.ballY >= 293) this.ballDY *= -1;
       this.computerY += (this.ballY - 35 - this.computerY) * 0.08;
       this.computerY = Math.max(0, Math.min(this.height - 70, this.computerY));
-      if (this.ballX <= 25 && this.ballX >= 10 && this.ballY >= this.playerY && this.ballY <= this.playerY + 70) {
-        this.ballDX = Math.abs(this.ballDX);
-      }
-      if (this.ballX >= 475 && this.ballX <= 490 && this.ballY >= this.computerY && this.ballY <= this.computerY + 70) {
-        this.ballDX = -Math.abs(this.ballDX);
-      }
-      if (this.ballX < 0) {
-        this.computerScore++;
-        this.resetBall();
-        this.updateScore();
-      }
-      if (this.ballX > 500) {
-        this.playerScore++;
-        this.resetBall();
-        this.updateScore();
-      }
+      if (this.ballX <= 25 && this.ballX >= 10 && this.ballY >= this.playerY && this.ballY <= this.playerY + 70) this.ballDX = Math.abs(this.ballDX);
+      if (this.ballX >= 475 && this.ballX <= 490 && this.ballY >= this.computerY && this.ballY <= this.computerY + 70) this.ballDX = -Math.abs(this.ballDX);
+      if (this.ballX < 0) { this.computerScore++; this.resetBall(); this.updateScore(); }
+      if (this.ballX > 500) { this.playerScore++; this.resetBall(); this.updateScore(); }
       this.draw();
     },
     draw() {
       const ctx = this.ctx;
-      ctx.clearRect(0, 0, this.width, this.height);
-      ctx.strokeStyle = 'white';
-      ctx.setLineDash([6, 6]);
-      ctx.beginPath();
-      ctx.moveTo(250, 0);
-      ctx.lineTo(250, 300);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle = '#4b4bff';
-      ctx.fillRect(10, this.playerY, 15, 70);
-      ctx.fillStyle = '#ff4444';
-      ctx.fillRect(475, this.computerY, 15, 70);
-      ctx.fillStyle = 'white';
-      ctx.beginPath();
-      ctx.arc(this.ballX, this.ballY, 7, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.clearRect(0,0,500,300);
+      ctx.strokeStyle = 'white'; ctx.setLineDash([6,6]); ctx.beginPath(); ctx.moveTo(250,0); ctx.lineTo(250,300); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#4b4bff'; ctx.fillRect(10, this.playerY, 15, 70);
+      ctx.fillStyle = '#ff4444'; ctx.fillRect(475, this.computerY, 15, 70);
+      ctx.fillStyle = 'white'; ctx.beginPath(); ctx.arc(this.ballX, this.ballY, 7, 0, Math.PI*2); ctx.fill();
     }
   };
   Pong.init();
 
-  /* =========================
-     WALLPAPERS / SECRETS
-  ========================= */
   const Secrets = {
-    codes: {
-      '090816': 'secretGameCard',
-      'alexisthebest': 'secretGameCard2',
-    },
-    wallpapers: {
-      '1': 'shark.webp',
-      '2': 'leopard.webp',
-      '3': 'hands.webp',
-      '4': 'homer-moon.webp',
-      '5': 'spongebob-cars.webp',
-    },
+    codes: {'090816':'secretGameCard','alexisthebest':'secretGameCard2'},
+    wallpapers: {'1':'shark.webp','2':'leopard.webp','3':'hands.webp','4':'homer-moon.webp','5':'spongebob-cars.webp'},
     pick() {
-      const choice = prompt(
-        '🎨 Choose a wallpaper:\n\n' +
-        '1 = 🦈 Shark\n' +
-        '2 = 🐆 Leopard\n' +
-        '3 = 🤝 Hands\n' +
-        '4 = 🌕 Homer Moon\n' +
-        '5 = 🚗 SpongeBob & Patrick\n\n' +
-        '🔒 Or enter the secret code!'
-      );
+      const choice = prompt('🎨 Choose a wallpaper:\n1 = 🦈 Shark\n2 = 🐆 Leopard\n3 = 🤝 Hands\n4 = 🌕 Homer Moon\n5 = 🚗 SpongeBob & Patrick\n🔒 Or enter the secret code!');
       if (choice === null) return;
       const c = choice.trim().toLowerCase();
-      if (this.codes[c]) {
-        qs(`#${this.codes[c]}`).style.display = 'block';
-        alert('🔓 SECRET UNLOCKED! Check the Games page!');
-        return;
-      }
-      if (c === 'shadow777') {
-        qs('#shadowbutton').style.display = 'inline-block';
-        alert('🌑 SHADOW777 UNLOCKED!');
-        return;
-      }
+      if (this.codes[c]) { qs(`#${this.codes[c]}`).style.display = 'block'; alert('🔓 SECRET UNLOCKED! Check the Games page!'); return; }
+      if (c === 'shadow777') { qs('#shadowbutton').style.display = 'inline-block'; alert('🌑 SHADOW777 UNLOCKED!'); return; }
       if (this.wallpapers[c]) {
         document.body.style.backgroundImage = `url('${this.wallpapers[c]}')`;
         document.body.style.backgroundSize = 'cover';
         document.body.style.backgroundPosition = 'center';
         document.body.style.backgroundAttachment = 'fixed';
-      } else {
-        alert('❌ Invalid choice!');
-      }
+      } else alert('❌ Invalid choice!');
     }
   };
 
-  /* =========================
-     MOVIES
-  ========================= */
   const Movies = {
-    viewer: qs('#playlistViewer'),
-    title: qs('#playlistTitle'),
-    frame: qs('#playlistFrame'),
-    show(playlistId, creator) {
+    viewer: qs('#playlistViewer'), title: qs('#playlistTitle'), frame: qs('#playlistFrame'),
+    show(id, creator) {
       this.viewer.style.display = 'block';
       this.title.textContent = `📺 ${creator} Videos`;
-      this.frame.src = `https://www.youtube.com/embed/videoseries?list=${playlistId}`;
+      this.frame.src = `https://www.youtube.com/embed/videoseries?list=${id}`;
     }
   };
 
-  /* =========================
-     ARCADE PANELS
-  ========================= */
   let currentPanel = null;
   function openPanel(id) {
-    qsa('.arcade-panel').forEach(el => (el.style.display = 'none'));
-    const target = qs(`#${id}`);
-    if (target) {
-      target.style.display = 'block';
-      currentPanel = id;
-    } else {
-      currentPanel = null;
-    }
+    qsa('.arcade-panel').forEach(el => el.style.display = 'none');
+    const t = qs(`#${id}`);
+    if (t) { t.style.display = 'block'; currentPanel = id; } else currentPanel = null;
   }
 
   const Shadow = {
-    btn: qs('#shadowbutton'),
-    page: qs('#secretPage'),
     main: qs('#mainpage'),
-    open() {
-      this.main.style.display = 'none';
-      this.page.style.display = 'block';
-    },
-    close() {
-      this.page.style.display = 'none';
-      this.main.style.display = 'block';
-      qsa('.page').forEach(el => el.classList.remove('active'));
-      qs('#home')?.classList.add('active');
-      qs('#games')?.classList.add('active');
-    }
+    page: qs('#secretPage'),
+    open() { this.main.style.display = 'none'; this.page.style.display = 'block'; },
+    close() { this.page.style.display = 'none'; this.main.style.display = 'block'; qsa('.page').forEach(el=>el.classList.remove('active')); qs('#home').classList.add('active'); }
   };
 
-  /* =========================
-     EVENT DELEGATION
-  ========================= */
-  document.body.addEventListener('click', (e) => {
+  document.body.addEventListener('click', e => {
     const btn = e.target.closest('[data-action]');
     if (!btn) return;
     e.preventDefault();
     const action = btn.dataset.action;
-
-    switch (action) {
-      case 'clicker': Clicker.inc(); break;
-      case 'guess': guessGame(); break;
-      case 'calculator': calculatorGame(); break;
-      case 'reaction': Reaction.startGame(); break;
-      case 'wallpaper': Secrets.pick(); break;
-      case 'save-notes': Notes.save(); break;
-      case 'clear-notes': Notes.clear(); break;
-      case 'start-memory': Memory.start(); break;
-      case 'start-snake': openPanel('snakeGame'); Snake.start(); break;
-      case 'start-tetris': openPanel('tetrisGame'); Tetris.start(); break;
-      case 'start-pong': openPanel('pongGame'); Pong.start(); break;
-      case 'start-rps': openPanel('rpsGame'); break;
-      case 'open-shadow': Shadow.open(); break;
-      case 'close-secret': Shadow.close(); break;
-    }
-    if (action.startsWith('rps-')) {
-      RPS.play(action.slice(4));
-    }
+    if (action === 'clicker') Clicker.inc();
+    else if (action === 'guess') guessGame();
+    else if (action === 'calculator') calculatorGame();
+    else if (action === 'reaction') Reaction.startGame();
+    else if (action === 'wallpaper') Secrets.pick();
+    else if (action === 'save-notes') Notes.save();
+    else if (action === 'clear-notes') Notes.clear();
+    else if (action === 'start-memory') Memory.start();
+    else if (action === 'start-snake') { openPanel('snakeGame'); Snake.start(); }
+    else if (action === 'start-tetris') { openPanel('tetrisGame'); Tetris.start(); }
+    else if (action === 'start-pong') { openPanel('pongGame'); Pong.start(); }
+    else if (action === 'start-rps') openPanel('rpsGame');
+    else if (action === 'open-shadow') Shadow.open();
+    else if (action === 'close-secret') Shadow.close();
+    else if (action.startsWith('rps-')) RPS.play(action.slice(4));
   });
 
-  document.body.addEventListener('click', (e) => {
+  document.body.addEventListener('click', e => {
     const btn = e.target.closest('[data-playlist]');
     if (!btn) return;
     e.preventDefault();
     Movies.show(btn.dataset.playlist, btn.dataset.creator);
   });
 
-  /* =========================
-     KEYBOARD
-  ========================= */
-  document.addEventListener('keydown', (e) => {
+  document.addEventListener('keydown', e => {
     if (!currentPanel) return;
     if (currentPanel === 'snakeGame') Snake.setDir(e.key);
-    if (currentPanel === 'tetrisGame') {
-      if (e.key === 'ArrowLeft') { Tetris.move(-1, 0); Tetris.draw(); }
-      if (e.key === 'ArrowRight') { Tetris.move(1, 0); Tetris.draw(); }
-      if (e.key === 'ArrowDown') { if (!Tetris.move(0, 1)) Tetris.lock(); Tetris.draw(); }
-      if (e.key === 'ArrowUp') { Tetris.rotate(); Tetris.draw(); }
+    else if (currentPanel === 'tetrisGame') {
+      if (e.key === 'ArrowLeft') { Tetris.move(-1,0); Tetris.draw(); }
+      else if (e.key === 'ArrowRight') { Tetris.move(1,0); Tetris.draw(); }
+      else if (e.key === 'ArrowDown') { if (!Tetris.move(0,1)) Tetris.lock(); Tetris.draw(); }
+      else if (e.key === 'ArrowUp') { Tetris.rotate(); Tetris.draw(); }
     }
   });
 
-  /* =========================
-     INIT
-  ========================= */
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) qs('#secretGameCard')?.style.display = 'none';
+  });
+
   initNavigation();
   Notes.load();
-
-  // Hide secret card when tab is hidden (original behaviour preserved)
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      qs('#secretGameCard')?.style.display = 'none';
-    }
-  });
 })();
 </script>
 
