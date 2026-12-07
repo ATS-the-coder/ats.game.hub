@@ -429,82 +429,122 @@ footer p { margin: 6px 0; }
 (() => {
   'use strict';
 
-  const qs = (s, r = document) => r.querySelector(s);
-  const qsa = (s, r = document) => [...r.querySelectorAll(s)];
+  const qs = s => document.querySelector(s);
+  const qsa = s => [...document.querySelectorAll(s)];
 
-  function initNavigation() {
-    document.body.addEventListener('click', (e) => {
-      const trigger = e.target.closest('[data-page]');
-      if (!trigger) return;
-      e.preventDefault();
-      qsa('.page').forEach(el => el.classList.remove('active'));
-      const target = qs(`#${trigger.dataset.page}`);
+  /* =========================
+     PAGE NAVIGATION
+  ========================= */
+  qsa('[data-page]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      qsa('.page').forEach(p => p.classList.remove('active'));
+      const target = qs('#' + btn.dataset.page);
       if (target) target.classList.add('active');
-      if (trigger.dataset.page === 'notes') Notes.load();
+      if (btn.dataset.page === 'notes') {
+        qs('#notesBox').value = localStorage.getItem('atsNotes') || '';
+        qs('#notesStatus').textContent = '';
+      }
     });
-  }
+  });
 
-  const Notes = {
-    box: qs('#notesBox'),
-    status: qs('#notesStatus'),
-    load() { this.box.value = localStorage.getItem('atsNotes') || ''; this.status.textContent = ''; },
-    save() {
-      localStorage.setItem('atsNotes', this.box.value);
-      this.status.textContent = '✅ Notes saved!';
-      setTimeout(() => { this.status.textContent = ''; }, 2000);
-    },
-    clear() {
-      this.box.value = '';
-      localStorage.removeItem('atsNotes');
-      this.status.textContent = '🗑️ Notes cleared!';
-      setTimeout(() => { this.status.textContent = ''; }, 2000);
-    }
-  };
+  /* =========================
+     NOTES
+  ========================= */
+  const notesBox = qs('#notesBox');
+  const notesStatus = qs('#notesStatus');
+  qs('[data-action="save-notes"]').addEventListener('click', () => {
+    localStorage.setItem('atsNotes', notesBox.value);
+    notesStatus.textContent = '✅ Notes saved!';
+    setTimeout(() => { notesStatus.textContent = ''; }, 2000);
+  });
+  qs('[data-action="clear-notes"]').addEventListener('click', () => {
+    notesBox.value = '';
+    localStorage.removeItem('atsNotes');
+    notesStatus.textContent = '🗑️ Notes cleared!';
+    setTimeout(() => { notesStatus.textContent = ''; }, 2000);
+  });
 
-  const Clicker = {
-    count: 0,
-    el: qs('#clickScore'),
-    inc() { this.count += 1; this.el.textContent = `Clicks: ${this.count}`; }
-  };
+  /* =========================
+     CLICKER
+  ========================= */
+  let clicks = 0;
+  qs('[data-action="clicker"]').addEventListener('click', () => {
+    clicks += 1;
+    qs('#clickScore').textContent = 'Clicks: ' + clicks;
+  });
 
-  function guessGame() {
+  /* =========================
+     GUESS NUMBER
+  ========================= */
+  qs('[data-action="guess"]').addEventListener('click', () => {
     const target = Math.floor(Math.random() * 10) + 1;
     const guess = prompt('Guess a number from 1 to 10!');
     if (guess === null) return;
     if (Number(guess) === target) alert('🎉 YOU GOT IT!');
-    else alert(`❌ Nope! The number was ${target}`);
-  }
+    else alert('❌ Nope! The number was ' + target);
+  });
 
-  function calculatorGame() {
+  /* =========================
+     CALCULATOR
+  ========================= */
+  qs('[data-action="calculator"]').addEventListener('click', () => {
     const first = Number(prompt('Enter the first number:'));
-    const operator = prompt('Enter +, -, *, or /:');
+    const op = prompt('Enter +, -, *, or /:');
     const second = Number(prompt('Enter the second number:'));
     if (Number.isNaN(first) || Number.isNaN(second)) { alert('❌ Please enter numbers!'); return; }
-    let result;
-    switch (operator) {
-      case '+': result = first + second; break;
-      case '-': result = first - second; break;
-      case '*': result = first * second; break;
-      case '/':
-        if (second === 0) { alert('❌ Can\'t divide by zero!'); return; }
-        result = first / second; break;
-      default: alert('❌ Invalid operator!'); return;
-    }
-    alert(`🧮 Answer: ${result}`);
-  }
+    let res;
+    if (op === '+') res = first + second;
+    else if (op === '-') res = first - second;
+    else if (op === '*') res = first * second;
+    else if (op === '/') {
+      if (second === 0) { alert('❌ Can\'t divide by zero!'); return; }
+      res = first / second;
+    } else { alert('❌ Invalid operator!'); return; }
+    alert('🧮 Answer: ' + res);
+  });
 
-  const Reaction = {
+  /* =========================
+     WALLPAPERS / SECRETS
+  ========================= */
+  qs('[data-action="wallpaper"]').addEventListener('click', () => {
+    const choice = prompt(
+      '🎨 Choose a wallpaper:\n\n' +
+      '1 = 🦈 Shark\n' +
+      '2 = 🐆 Leopard\n' +
+      '3 = 🤝 Hands\n' +
+      '4 = 🌕 Homer Moon\n' +
+      '5 = 🚗 SpongeBob & Patrick\n\n' +
+      '🔒 Or enter the secret code!'
+    );
+    if (choice === null) return;
+    const c = choice.trim().toLowerCase();
+    const codes = { '090816': 'secretGameCard', 'alexisthebest': 'secretGameCard2' };
+    const walls = { '1': 'shark.webp', '2': 'leopard.webp', '3': 'hands.webp', '4': 'homer-moon.webp', '5': 'spongebob-cars.webp' };
+    if (codes[c]) { qs('#' + codes[c]).style.display = 'block'; alert('🔓 SECRET UNLOCKED! Check the Games page!'); return; }
+    if (c === 'shadow777') { qs('#shadowbutton').style.display = 'inline-block'; alert('🌑 SHADOW777 UNLOCKED!'); return; }
+    if (walls[c]) {
+      document.body.style.backgroundImage = "url('" + walls[c] + "')";
+      document.body.style.backgroundSize = 'cover';
+      document.body.style.backgroundPosition = 'center';
+      document.body.style.backgroundAttachment = 'fixed';
+    } else alert('❌ Invalid choice!');
+  });
+
+  /* =========================
+     REACTION TEST
+  ========================= */
+  const reaction = {
     ready: false,
     start: 0,
     timer: null,
-    el: qs('#reactionBox'),
+    panel: qs('#game'),
+    box: qs('#reactionBox'),
     text: qs('#reactionText'),
     result: qs('#reactionResult'),
-    panel: qs('#game'),
-    startGame() {
+    start() {
       this.panel.style.display = 'block';
-      this.el.style.background = '#9b2226';
-      this.el.textContent = '🔴 WAIT...';
+      this.box.style.background = '#9b2226';
+      this.box.textContent = '🔴 WAIT...';
       this.text.textContent = 'Wait for green!';
       this.result.textContent = '';
       this.ready = false;
@@ -512,8 +552,8 @@ footer p { margin: 6px 0; }
       this.timer = setTimeout(() => {
         this.ready = true;
         this.start = performance.now();
-        this.el.style.background = '#168a3a';
-        this.el.textContent = '🟢 CLICK!';
+        this.box.style.background = '#168a3a';
+        this.box.textContent = '🟢 CLICK!';
         this.text.textContent = 'CLICK NOW!';
       }, Math.floor(Math.random() * 3000) + 1500);
     },
@@ -521,323 +561,283 @@ footer p { margin: 6px 0; }
       if (!this.ready) return;
       const time = Math.round(performance.now() - this.start);
       this.ready = false;
-      this.el.style.background = '#33334a';
-      this.el.textContent = `${time} ms ⚡`;
+      this.box.style.background = '#33334a';
+      this.box.textContent = time + ' ms ⚡';
       this.text.textContent = 'Nice!';
       this.result.textContent = 'Press PLAY to try again.';
     }
   };
-  qs('#reactionBox').addEventListener('click', () => Reaction.click());
+  qs('[data-action="reaction"]').addEventListener('click', () => reaction.start());
+  qs('#reactionBox').addEventListener('click', () => reaction.click());
 
-  const RPS = {
-    you: 0,
-    computer: 0,
-    choices: ['rock', 'paper', 'scissors'],
-    resultEl: qs('#rpsResult'),
-    scoreEl: qs('#rpsScore'),
-    play(choice) {
-      const computer = this.choices[Math.floor(Math.random() * 3)];
-      let result;
-      if (choice === computer) result = '🤝 DRAW!';
-      else if ((choice === 'rock' && computer === 'scissors') || (choice === 'paper' && computer === 'rock') || (choice === 'scissors' && computer === 'paper')) { this.you += 1; result = '🎉 YOU WIN!'; }
-      else { this.computer += 1; result = '💀 COMPUTER WINS!'; }
-      this.resultEl.textContent = `${result} Computer chose ${computer}`;
-      this.scoreEl.textContent = `You: ${this.you} | Computer: ${this.computer}`;
-    }
-  };
+  /* =========================
+     ROCK PAPER SCISSORS
+  ========================= */
+  const rps = { you: 0, comp: 0, choices: ['rock', 'paper', 'scissors'], res: qs('#rpsResult'), score: qs('#rpsScore') };
+  function playRPS(choice) {
+    const comp = rps.choices[Math.floor(Math.random() * 3)];
+    let result;
+    if (choice === comp) result = '🤝 DRAW!';
+    else if ((choice === 'rock' && comp === 'scissors') || (choice === 'paper' && comp === 'rock') || (choice === 'scissors' && comp === 'paper')) { rps.you++; result = '🎉 YOU WIN!'; }
+    else { rps.comp++; result = '💀 COMPUTER WINS!'; }
+    rps.res.textContent = result + ' Computer chose ' + comp;
+    rps.score.textContent = 'You: ' + rps.you + ' | Computer: ' + rps.comp;
+  }
+  qs('[data-action="start-rps"]').addEventListener('click', () => {
+    qs('#rpsGame').style.display = 'block';
+    qsa('.arcade-panel').forEach(el => { if (el.id !== 'rpsGame') el.style.display = 'none'; });
+  });
+  qs('[data-action="rps-rock"]').addEventListener('click', () => playRPS('rock'));
+  qs('[data-action="rps-paper"]').addEventListener('click', () => playRPS('paper'));
+  qs('[data-action="rps-scissors"]').addEventListener('click', () => playRPS('scissors'));
 
-  const Memory = {
-    first: null,
-    locked: false,
-    grid: qs('#memoryGrid'),
-    symbols: ['🍕','🍕','🚀','🚀','🐸','🐸','🔥','🔥','🎮','🎮','👽','👽','⚡','⚡','🍔','🍔'],
-    start() {
-      this.first = null; this.locked = false; this.grid.innerHTML = '';
-      [...this.symbols].sort(() => Math.random() - 0.5).forEach(symbol => {
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.className = 'memory-card';
-        card.textContent = '❓';
-        card.dataset.symbol = symbol;
-        card.addEventListener('click', () => this.handle(card));
-        this.grid.appendChild(card);
-      });
-    },
-    handle(card) {
-      if (this.locked || card.classList.contains('matched')) return;
-      card.textContent = card.dataset.symbol;
-      if (!this.first) { this.first = card; return; }
-      if (this.first.dataset.symbol === card.dataset.symbol) {
-        this.first.classList.add('matched'); card.classList.add('matched'); this.first = null;
-      } else {
-        this.locked = true;
-        const first = this.first;
-        setTimeout(() => { first.textContent = '❓'; card.textContent = '❓'; this.first = null; this.locked = false; }, 700);
-      }
-    }
-  };
-
-  const Snake = {
-    cvs: qs('#snakeCanvas'),
-    ctx: null,
-    scoreEl: qs('#snakeScore'),
-    timer: null,
-    snake: [],
-    food: {x:0,y:0},
-    dir: 'right',
-    nextDir: 'right',
-    score: 0,
-    size: 20,
-    init() { this.ctx = this.cvs.getContext('2d'); this.cvs.width = 400; this.cvs.height = 400; },
-    start() {
-      this.stop();
-      this.snake = [{x:200,y:200},{x:180,y:200},{x:160,y:200}];
-      this.dir = 'right'; this.nextDir = 'right'; this.score = 0;
-      this.scoreEl.textContent = 'Score: 0';
-      this.spawnFood(); this.draw();
-      this.timer = setInterval(() => this.tick(), 120);
-    },
-    stop() { clearInterval(this.timer); this.timer = null; },
-    spawnFood() {
-      do { this.food = {x: Math.floor(Math.random()*20)*20, y: Math.floor(Math.random()*20)*20}; }
-      while (this.snake.some(p => p.x === this.food.x && p.y === this.food.y));
-    },
-    tick() {
-      this.dir = this.nextDir;
-      const head = {x: this.snake[0].x, y: this.snake[0].y};
-      if (this.dir === 'up') head.y -= this.size;
-      if (this.dir === 'down') head.y += this.size;
-      if (this.dir === 'left') head.x -= this.size;
-      if (this.dir === 'right') head.x += this.size;
-      if (head.x < 0 || head.x >= 400 || head.y < 0 || head.y >= 400) { this.gameOver(); return; }
-      const eating = head.x === this.food.x && head.y === this.food.y;
-      const body = eating ? this.snake : this.snake.slice(0,-1);
-      if (body.some(p => p.x === head.x && p.y === head.y)) { this.gameOver(); return; }
-      this.snake.unshift(head);
-      if (eating) { this.score += 10; this.scoreEl.textContent = `Score: ${this.score}`; this.spawnFood(); }
-      else this.snake.pop();
-      this.draw();
-    },
-    draw() {
-      const ctx = this.ctx;
-      ctx.clearRect(0,0,400,400);
-      ctx.fillStyle = '#ff3333'; ctx.fillRect(this.food.x, this.food.y, 18, 18);
-      this.snake.forEach((p,i) => { ctx.fillStyle = i === 0 ? '#66ff66' : '#22aa44'; ctx.fillRect(p.x, p.y, 18, 18); });
-    },
-    gameOver() { this.stop(); alert(`🐍 GAME OVER!\n\nScore: ${this.score}`); },
-    setDir(key) {
-      if (key === 'ArrowUp' && this.dir !== 'down') this.nextDir = 'up';
-      if (key === 'ArrowDown' && this.dir !== 'up') this.nextDir = 'down';
-      if (key === 'ArrowLeft' && this.dir !== 'right') this.nextDir = 'left';
-      if (key === 'ArrowRight' && this.dir !== 'left') this.nextDir = 'right';
-    }
-  };
-  Snake.init();
-
-  const Tetris = {
-    cvs: qs('#tetrisCanvas'),
-    ctx: null,
-    scoreEl: qs('#tetrisScore'),
-    timer: null,
-    board: [],
-    piece: null,
-    x: 0,
-    y: 0,
-    score: 0,
-    shapes: [[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]],[[1,1,0],[0,1,1]],[[0,1,1],[1,1,0]]],
-    cols: 12, rows: 20, size: 20,
-    init() { this.ctx = this.cvs.getContext('2d'); this.cvs.width = 240; this.cvs.height = 400; },
-    start() {
-      this.stop();
-      this.board = Array.from({length: this.rows}, () => Array(this.cols).fill(0));
-      this.score = 0; this.scoreEl.textContent = 'Score: 0';
-      this.newPiece(); this.draw();
-      this.timer = setInterval(() => { if (!this.move(0,1)) this.lock(); this.draw(); }, 500);
-    },
-    stop() { clearInterval(this.timer); this.timer = null; },
-    newPiece() {
-      const shape = this.shapes[Math.floor(Math.random()*this.shapes.length)];
-      this.piece = shape.map(r => r.slice());
-      this.x = 4; this.y = 0;
-      if (this.collision()) { this.stop(); alert(`🧱 GAME OVER!\n\nScore: ${this.score}`); }
-    },
-    collision() {
-      for (let y=0; y<this.piece.length; y++) for (let x=0; x<this.piece[y].length; x++) {
-        if (!this.piece[y][x]) continue;
-        const bx = this.x + x, by = this.y + y;
-        if (bx < 0 || bx >= this.cols || by >= this.rows || (by >= 0 && this.board[by][bx])) return true;
-      }
-      return false;
-    },
-    move(dx,dy) {
-      this.x += dx; this.y += dy;
-      if (this.collision()) { this.x -= dx; this.y -= dy; return false; }
-      return true;
-    },
-    lock() {
-      for (let y=0; y<this.piece.length; y++) for (let x=0; x<this.piece[y].length; x++)
-        if (this.piece[y][x]) this.board[this.y+y][this.x+x] = 1;
-      this.clearLines(); this.newPiece();
-    },
-    clearLines() {
-      for (let y = this.rows-1; y >= 0; y--) {
-        if (this.board[y].every(Boolean)) {
-          this.board.splice(y,1); this.board.unshift(Array(this.cols).fill(0));
-          this.score += 100; this.scoreEl.textContent = `Score: ${this.score}`;
-          y++;
+  /* =========================
+     MEMORY MATCH
+  ========================= */
+  const memGrid = qs('#memoryGrid');
+  const memSymbols = ['🍕','🍕','🚀','🚀','🐸','🐸','🔥','🔥','🎮','🎮','👽','👽','⚡','⚡','🍔','🍔'];
+  let memFirst = null, memLocked = false;
+  qs('[data-action="start-memory"]').addEventListener('click', () => {
+    qs('#memoryGame').style.display = 'block';
+    qsa('.arcade-panel').forEach(el => { if (el.id !== 'memoryGame') el.style.display = 'none'; });
+    memFirst = null; memLocked = false; memGrid.innerHTML = '';
+    [...memSymbols].sort(() => Math.random() - 0.5).forEach(sym => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'memory-card';
+      card.textContent = '❓';
+      card.dataset.symbol = sym;
+      card.addEventListener('click', () => {
+        if (memLocked || card.classList.contains('matched')) return;
+        card.textContent = sym;
+        if (!memFirst) { memFirst = card; return; }
+        if (memFirst.dataset.symbol === sym) {
+          memFirst.classList.add('matched'); card.classList.add('matched'); memFirst = null;
+        } else {
+          memLocked = true; const first = memFirst;
+          setTimeout(() => { first.textContent = '❓'; card.textContent = '❓'; memFirst = null; memLocked = false; }, 700);
         }
-      }
-    },
-    rotate() {
-      const rotated = [];
-      for (let x=0; x<this.piece[0].length; x++) { const row = []; for (let y=this.piece.length-1; y>=0; y--) row.push(this.piece[y][x]); rotated.push(row); }
-      const old = this.piece; this.piece = rotated; if (this.collision()) this.piece = old;
-    },
-    draw() {
-      const ctx = this.ctx;
-      ctx.clearRect(0,0,240,400);
-      for (let y=0; y<this.rows; y++) for (let x=0; x<this.cols; x++) if (this.board[y][x]) { ctx.fillStyle='#4b4bff'; ctx.fillRect(x*20,y*20,19,19); }
-      if (!this.piece) return;
-      ctx.fillStyle = '#ffcc00';
-      for (let y=0; y<this.piece.length; y++) for (let x=0; x<this.piece[y].length; x++) if (this.piece[y][x]) ctx.fillRect((this.x+x)*20,(this.y+y)*20,19,19);
-    }
-  };
-  Tetris.init();
-
-  const Pong = {
-    cvs: qs('#pongCanvas'),
-    ctx: null,
-    scoreEl: qs('#pongScore'),
-    timer: null,
-    playerY: 115, computerY: 115, ballX: 250, ballY: 150, ballDX: 4, ballDY: 3,
-    playerScore: 0, computerScore: 0,
-    width: 500, height: 300,
-    init() {
-      this.ctx = this.cvs.getContext('2d'); this.cvs.width = 500; this.cvs.height = 300;
-      this.cvs.addEventListener('pointermove', e => {
-        const rect = this.cvs.getBoundingClientRect();
-        let y = (e.clientY - rect.top) * (this.height / rect.height);
-        this.playerY = Math.max(0, Math.min(this.height - 70, y - 35));
       });
-    },
-    start() {
-      this.stop(); this.playerY = 115; this.computerY = 115;
-      this.playerScore = 0; this.computerScore = 0;
-      this.resetBall(); this.updateScore(); this.draw();
-      this.timer = setInterval(() => this.tick(), 16);
-    },
-    stop() { clearInterval(this.timer); this.timer = null; },
-    resetBall() { this.ballX = 250; this.ballY = 150; this.ballDX = Math.random()>0.5 ? 4 : -4; this.ballDY = Math.random()>0.5 ? 3 : -3; },
-    updateScore() { this.scoreEl.textContent = `You: ${this.playerScore} | Computer: ${this.computerScore}`; },
-    tick() {
-      this.ballX += this.ballDX; this.ballY += this.ballDY;
-      if (this.ballY <= 7 || this.ballY >= 293) this.ballDY *= -1;
-      this.computerY += (this.ballY - 35 - this.computerY) * 0.08;
-      this.computerY = Math.max(0, Math.min(this.height - 70, this.computerY));
-      if (this.ballX <= 25 && this.ballX >= 10 && this.ballY >= this.playerY && this.ballY <= this.playerY + 70) this.ballDX = Math.abs(this.ballDX);
-      if (this.ballX >= 475 && this.ballX <= 490 && this.ballY >= this.computerY && this.ballY <= this.computerY + 70) this.ballDX = -Math.abs(this.ballDX);
-      if (this.ballX < 0) { this.computerScore++; this.resetBall(); this.updateScore(); }
-      if (this.ballX > 500) { this.playerScore++; this.resetBall(); this.updateScore(); }
-      this.draw();
-    },
-    draw() {
-      const ctx = this.ctx;
-      ctx.clearRect(0,0,500,300);
-      ctx.strokeStyle = 'white'; ctx.setLineDash([6,6]); ctx.beginPath(); ctx.moveTo(250,0); ctx.lineTo(250,300); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = '#4b4bff'; ctx.fillRect(10, this.playerY, 15, 70);
-      ctx.fillStyle = '#ff4444'; ctx.fillRect(475, this.computerY, 15, 70);
-      ctx.fillStyle = 'white'; ctx.beginPath(); ctx.arc(this.ballX, this.ballY, 7, 0, Math.PI*2); ctx.fill();
-    }
-  };
-  Pong.init();
+      memGrid.appendChild(card);
+    });
+  });
 
-  const Secrets = {
-    codes: {'090816':'secretGameCard','alexisthebest':'secretGameCard2'},
-    wallpapers: {'1':'shark.webp','2':'leopard.webp','3':'hands.webp','4':'homer-moon.webp','5':'spongebob-cars.webp'},
-    pick() {
-      const choice = prompt('🎨 Choose a wallpaper:\n1 = 🦈 Shark\n2 = 🐆 Leopard\n3 = 🤝 Hands\n4 = 🌕 Homer Moon\n5 = 🚗 SpongeBob & Patrick\n🔒 Or enter the secret code!');
-      if (choice === null) return;
-      const c = choice.trim().toLowerCase();
-      if (this.codes[c]) { qs(`#${this.codes[c]}`).style.display = 'block'; alert('🔓 SECRET UNLOCKED! Check the Games page!'); return; }
-      if (c === 'shadow777') { qs('#shadowbutton').style.display = 'inline-block'; alert('🌑 SHADOW777 UNLOCKED!'); return; }
-      if (this.wallpapers[c]) {
-        document.body.style.backgroundImage = `url('${this.wallpapers[c]}')`;
-        document.body.style.backgroundSize = 'cover';
-        document.body.style.backgroundPosition = 'center';
-        document.body.style.backgroundAttachment = 'fixed';
-      } else alert('❌ Invalid choice!');
-    }
-  };
-
-  const Movies = {
-    viewer: qs('#playlistViewer'), title: qs('#playlistTitle'), frame: qs('#playlistFrame'),
-    show(id, creator) {
-      this.viewer.style.display = 'block';
-      this.title.textContent = `📺 ${creator} Videos`;
-      this.frame.src = `https://www.youtube.com/embed/videoseries?list=${id}`;
-    }
-  };
-
-  let currentPanel = null;
+  /* =========================
+     PANEL HELPER
+  ========================= */
   function openPanel(id) {
     qsa('.arcade-panel').forEach(el => el.style.display = 'none');
-    const t = qs(`#${id}`);
-    if (t) { t.style.display = 'block'; currentPanel = id; } else currentPanel = null;
+    const t = qs('#' + id);
+    if (t) t.style.display = 'block';
   }
 
-  const Shadow = {
-    main: qs('#mainpage'),
-    page: qs('#secretPage'),
-    open() { this.main.style.display = 'none'; this.page.style.display = 'block'; },
-    close() { this.page.style.display = 'none'; this.main.style.display = 'block'; qsa('.page').forEach(el=>el.classList.remove('active')); qs('#home').classList.add('active'); }
-  };
+  /* =========================
+     SNAKE
+  ========================= */
+  const snakeCvs = qs('#snakeCanvas');
+  const snakeCtx = snakeCvs.getContext('2d');
+  snakeCvs.width = 400; snakeCvs.height = 400;
+  let snake = [], snakeDir = 'right', snakeNext = 'right', snakeTimer, snakeScore = 0, snakeFood = { x: 0, y: 0 };
+  const snakeScoreEl = qs('#snakeScore');
+  function startSnake() {
+    openPanel('snakeGame');
+    clearInterval(snakeTimer);
+    snake = [{ x: 200, y: 200 }, { x: 180, y: 200 }, { x: 160, y: 200 }];
+    snakeDir = 'right'; snakeNext = 'right'; snakeScore = 0;
+    snakeScoreEl.textContent = 'Score: 0';
+    spawnSnakeFood(); drawSnake();
+    snakeTimer = setInterval(tickSnake, 120);
+  }
+  function spawnSnakeFood() {
+    do { snakeFood = { x: Math.floor(Math.random() * 20) * 20, y: Math.floor(Math.random() * 20) * 20 }; }
+    while (snake.some(p => p.x === snakeFood.x && p.y === snakeFood.y));
+  }
+  function tickSnake() {
+    snakeDir = snakeNext;
+    const head = { x: snake[0].x, y: snake[0].y };
+    if (snakeDir === 'up') head.y -= 20;
+    if (snakeDir === 'down') head.y += 20;
+    if (snakeDir === 'left') head.x -= 20;
+    if (snakeDir === 'right') head.x += 20;
+    if (head.x < 0 || head.x >= 400 || head.y < 0 || head.y >= 400) { gameOverSnake(); return; }
+    const eating = head.x === snakeFood.x && head.y === snakeFood.y;
+    const body = eating ? snake : snake.slice(0, -1);
+    if (body.some(p => p.x === head.x && p.y === head.y)) { gameOverSnake(); return; }
+    snake.unshift(head);
+    if (eating) { snakeScore += 10; snakeScoreEl.textContent = 'Score: ' + snakeScore; spawnSnakeFood(); }
+    else snake.pop();
+    drawSnake();
+  }
+  function drawSnake() {
+    const ctx = snakeCtx;
+    ctx.clearRect(0, 0, 400, 400);
+    ctx.fillStyle = '#ff3333'; ctx.fillRect(snakeFood.x, snakeFood.y, 18, 18);
+    snake.forEach((p, i) => { ctx.fillStyle = i === 0 ? '#66ff66' : '#22aa44'; ctx.fillRect(p.x, p.y, 18, 18); });
+  }
+  function gameOverSnake() { clearInterval(snakeTimer); alert('🐍 GAME OVER!\n\nScore: ' + snakeScore); }
+  function setSnakeDir(key) {
+    if (key === 'ArrowUp' && snakeDir !== 'down') snakeNext = 'up';
+    if (key === 'ArrowDown' && snakeDir !== 'up') snakeNext = 'down';
+    if (key === 'ArrowLeft' && snakeDir !== 'right') snakeNext = 'left';
+    if (key === 'ArrowRight' && snakeDir !== 'left') snakeNext = 'right';
+  }
+  qs('[data-action="start-snake"]').addEventListener('click', startSnake);
 
-  document.body.addEventListener('click', e => {
-    const btn = e.target.closest('[data-action]');
-    if (!btn) return;
-    e.preventDefault();
-    const action = btn.dataset.action;
-    if (action === 'clicker') Clicker.inc();
-    else if (action === 'guess') guessGame();
-    else if (action === 'calculator') calculatorGame();
-    else if (action === 'reaction') Reaction.startGame();
-    else if (action === 'wallpaper') Secrets.pick();
-    else if (action === 'save-notes') Notes.save();
-    else if (action === 'clear-notes') Notes.clear();
-    else if (action === 'start-memory') Memory.start();
-    else if (action === 'start-snake') { openPanel('snakeGame'); Snake.start(); }
-    else if (action === 'start-tetris') { openPanel('tetrisGame'); Tetris.start(); }
-    else if (action === 'start-pong') { openPanel('pongGame'); Pong.start(); }
-    else if (action === 'start-rps') openPanel('rpsGame');
-    else if (action === 'open-shadow') Shadow.open();
-    else if (action === 'close-secret') Shadow.close();
-    else if (action.startsWith('rps-')) RPS.play(action.slice(4));
+  /* =========================
+     TETRIS
+  ========================= */
+  const tetCvs = qs('#tetrisCanvas');
+  const tetCtx = tetCvs.getContext('2d');
+  tetCvs.width = 240; tetCvs.height = 400;
+  let tetBoard = [], tetPiece = null, tetX = 0, tetY = 0, tetTimer, tetScore = 0;
+  const tetScoreEl = qs('#tetrisScore');
+  const tetShapes = [[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]],[[1,1,0],[0,1,1]],[[0,1,1],[1,1,0]]];
+  function startTetris() {
+    openPanel('tetrisGame');
+    clearInterval(tetTimer);
+    tetBoard = Array.from({ length: 20 }, () => Array(12).fill(0));
+    tetScore = 0; tetScoreEl.textContent = 'Score: 0';
+    newTetrisPiece(); drawTetris();
+    tetTimer = setInterval(() => { if (!moveTetris(0, 1)) lockTetris(); drawTetris(); }, 500);
+  }
+  function newTetrisPiece() {
+    const shape = tetShapes[Math.floor(Math.random() * tetShapes.length)];
+    tetPiece = shape.map(r => r.slice()); tetX = 4; tetY = 0;
+    if (tetCollision()) { clearInterval(tetTimer); alert('🧱 GAME OVER!\n\nScore: ' + tetScore); }
+  }
+  function tetCollision() {
+    for (let y = 0; y < tetPiece.length; y++) for (let x = 0; x < tetPiece[y].length; x++) {
+      if (!tetPiece[y][x]) continue;
+      const bx = tetX + x, by = tetY + y;
+      if (bx < 0 || bx >= 12 || by >= 20 || (by >= 0 && tetBoard[by][bx])) return true;
+    }
+    return false;
+  }
+  function moveTetris(dx, dy) {
+    tetX += dx; tetY += dy;
+    if (tetCollision()) { tetX -= dx; tetY -= dy; return false; }
+    return true;
+  }
+  function lockTetris() {
+    for (let y = 0; y < tetPiece.length; y++) for (let x = 0; x < tetPiece[y].length; x++)
+      if (tetPiece[y][x]) tetBoard[tetY + y][tetX + x] = 1;
+    clearTetrisLines(); newTetrisPiece();
+  }
+  function clearTetrisLines() {
+    for (let y = 19; y >= 0; y--) {
+      if (tetBoard[y].every(Boolean)) {
+        tetBoard.splice(y, 1); tetBoard.unshift(Array(12).fill(0));
+        tetScore += 100; tetScoreEl.textContent = 'Score: ' + tetScore;
+        y++;
+      }
+    }
+  }
+  function rotateTetris() {
+    const rot = [];
+    for (let x = 0; x < tetPiece[0].length; x++) { const row = []; for (let y = tetPiece.length - 1; y >= 0; y--) row.push(tetPiece[y][x]); rot.push(row); }
+    const old = tetPiece; tetPiece = rot; if (tetCollision()) tetPiece = old;
+  }
+  function drawTetris() {
+    const ctx = tetCtx;
+    ctx.clearRect(0, 0, 240, 400);
+    for (let y = 0; y < 20; y++) for (let x = 0; x < 12; x++) if (tetBoard[y][x]) { ctx.fillStyle = '#4b4bff'; ctx.fillRect(x * 20, y * 20, 19, 19); }
+    if (!tetPiece) return;
+    ctx.fillStyle = '#ffcc00';
+    for (let y = 0; y < tetPiece.length; y++) for (let x = 0; x < tetPiece[y].length; x++) if (tetPiece[y][x]) ctx.fillRect((tetX + x) * 20, (tetY + y) * 20, 19, 19);
+  }
+  qs('[data-action="start-tetris"]').addEventListener('click', startTetris);
+
+  /* =========================
+     PONG
+  ========================= */
+  const pongCvs = qs('#pongCanvas');
+  const pongCtx = pongCvs.getContext('2d');
+  pongCvs.width = 500; pongCvs.height = 300;
+  let pongTimer, pongPY = 115, pongCY = 115, pongBX = 250, pongBY = 150, pongBDX = 4, pongBDY = 3, pongPS = 0, pongCS = 0;
+  const pongScoreEl = qs('#pongScore');
+  function startPong() {
+    openPanel('pongGame');
+    clearInterval(pongTimer);
+    pongPY = 115; pongCY = 115; pongPS = 0; pongCS = 0;
+    resetPongBall(); updatePongScore(); drawPong();
+    pongTimer = setInterval(tickPong, 16);
+  }
+  function resetPongBall() { pongBX = 250; pongBY = 150; pongBDX = Math.random() > 0.5 ? 4 : -4; pongBDY = Math.random() > 0.5 ? 3 : -3; }
+  function updatePongScore() { pongScoreEl.textContent = 'You: ' + pongPS + ' | Computer: ' + pongCS; }
+  function tickPong() {
+    pongBX += pongBDX; pongBY += pongBDY;
+    if (pongBY <= 7 || pongBY >= 293) pongBDY *= -1;
+    pongCY += (pongBY - 35 - pongCY) * 0.08; pongCY = Math.max(0, Math.min(230, pongCY));
+    if (pongBX <= 25 && pongBX >= 10 && pongBY >= pongPY && pongBY <= pongPY + 70) pongBDX = Math.abs(pongBDX);
+    if (pongBX >= 475 && pongBX <= 490 && pongBY >= pongCY && pongBY <= pongCY + 70) pongBDX = -Math.abs(pongBDX);
+    if (pongBX < 0) { pongCS++; resetPongBall(); updatePongScore(); }
+    if (pongBX > 500) { pongPS++; resetPongBall(); updatePongScore(); }
+    drawPong();
+  }
+  function drawPong() {
+    const ctx = pongCtx;
+    ctx.clearRect(0, 0, 500, 300);
+    ctx.strokeStyle = 'white'; ctx.setLineDash([6, 6]); ctx.beginPath(); ctx.moveTo(250, 0); ctx.lineTo(250, 300); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#4b4bff'; ctx.fillRect(10, pongPY, 15, 70);
+    ctx.fillStyle = '#ff4444'; ctx.fillRect(475, pongCY, 15, 70);
+    ctx.fillStyle = 'white'; ctx.beginPath(); ctx.arc(pongBX, pongBY, 7, 0, Math.PI * 2); ctx.fill();
+  }
+  pongCvs.addEventListener('pointermove', e => {
+    const rect = pongCvs.getBoundingClientRect();
+    let y = (e.clientY - rect.top) * (300 / rect.height);
+    pongPY = Math.max(0, Math.min(230, y - 35));
+  });
+  qs('[data-action="start-pong"]').addEventListener('click', startPong);
+
+  /* =========================
+     SHADOW / SECRET PAGE
+  ========================= */
+  const shadowBtn = qs('#shadowbutton');
+  const shadowPage = qs('#secretPage');
+  const mainPage = qs('#mainpage');
+  shadowBtn.addEventListener('click', () => {
+    mainPage.style.display = 'none';
+    shadowPage.style.display = 'block';
+  });
+  qs('[data-action="close-secret"]').addEventListener('click', () => {
+    shadowPage.style.display = 'none';
+    mainPage.style.display = 'block';
+    qsa('.page').forEach(el => el.classList.remove('active'));
+    qs('#home').classList.add('active');
+    qs('#games').classList.add('active');
   });
 
-  document.body.addEventListener('click', e => {
-    const btn = e.target.closest('[data-playlist]');
-    if (!btn) return;
-    e.preventDefault();
-    Movies.show(btn.dataset.playlist, btn.dataset.creator);
+  /* =========================
+     MOVIES / PLAYLISTS
+  ========================= */
+  const mvViewer = qs('#playlistViewer'), mvTitle = qs('#playlistTitle'), mvFrame = qs('#playlistFrame');
+  qsa('[data-playlist]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      mvViewer.style.display = 'block';
+      mvTitle.textContent = '📺 ' + btn.dataset.creator + ' Videos';
+      mvFrame.src = 'https://www.youtube.com/embed/videoseries?list=' + btn.dataset.playlist;
+    });
   });
 
+  /* =========================
+     KEYBOARD CONTROLS
+  ========================= */
   document.addEventListener('keydown', e => {
-    if (!currentPanel) return;
-    if (currentPanel === 'snakeGame') Snake.setDir(e.key);
-    else if (currentPanel === 'tetrisGame') {
-      if (e.key === 'ArrowLeft') { Tetris.move(-1,0); Tetris.draw(); }
-      else if (e.key === 'ArrowRight') { Tetris.move(1,0); Tetris.draw(); }
-      else if (e.key === 'ArrowDown') { if (!Tetris.move(0,1)) Tetris.lock(); Tetris.draw(); }
-      else if (e.key === 'ArrowUp') { Tetris.rotate(); Tetris.draw(); }
+    if (qs('#snakeGame').style.display === 'block') setSnakeDir(e.key);
+    if (qs('#tetrisGame').style.display === 'block') {
+      if (e.key === 'ArrowLeft') { moveTetris(-1, 0); drawTetris(); }
+      else if (e.key === 'ArrowRight') { moveTetris(1, 0); drawTetris(); }
+      else if (e.key === 'ArrowDown') { if (!moveTetris(0, 1)) lockTetris(); drawTetris(); }
+      else if (e.key === 'ArrowUp') { rotateTetris(); drawTetris(); }
     }
   });
 
+  /* =========================
+     TAB HIDE
+  ========================= */
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) qs('#secretGameCard')?.style.display = 'none';
   });
-
-  initNavigation();
-  Notes.load();
 })();
 </script>
 
